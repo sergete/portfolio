@@ -1,42 +1,76 @@
 import { motion } from "framer-motion";
+import { GraduationCap, MapPin, Calendar, Gamepad2 } from "lucide-react";
 import { info } from "@/data/info";
-import { GraduationCap } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 export function Education() {
-    return (
-        <section id="education" className="min-h-[100svh] w-full flex items-center justify-center snap-start bg-background relative px-4 py-32">
-            <div className="max-w-5xl w-full">
-                <motion.h2
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-4xl font-bold mb-12 flex items-center gap-3"
-                >
-                    <GraduationCap className="w-8 h-8" />
-                    Education
-                </motion.h2>
+  const { isRetro } = useTheme();
 
-                <div className="space-y-8">
-                    {info.education.map((edu, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="border-l-2 border-primary/20 pl-6 relative"
-                        >
-                            <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-1.5" />
-                            <h3 className="text-2xl font-semibold">{edu.name}</h3>
-                            <p className="text-muted-foreground mb-2">{edu.location} | {edu.startDate} - {edu.endDate}</p>
-                            <ul className="list-disc list-inside space-y-1 text-muted-foreground/80">
-                                {edu.description.map((desc, i) => (
-                                    <li key={i}>{desc}</li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    ))}
+  return (
+    <section id="education" className="space-y-4">
+      <div className="flex items-center gap-2.5 pb-2 border-b">
+        <div className="p-2 rounded-lg bg-[var(--console-card)] border text-[var(--console-accent)]">
+          <GraduationCap className="w-5 h-5" />
+        </div>
+        <div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold leading-none">
+            Education
+          </h2>
+          <p className="font-mono text-[11px] text-[var(--console-muted)] mt-1">
+            ACADEMY · TRAINING HISTORY
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {info.education.map((edu, index) => {
+          const isGameDev = edu.description.some((d) =>
+            d.toLowerCase().includes("video game")
+          );
+
+          return (
+            <motion.article
+              key={edu.name}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: index * 0.06 }}
+              className={`p-4 sm:p-5 border bg-[var(--console-card)] flex flex-col justify-between gap-3 ${
+                isRetro ? "rounded-md" : "rounded-xl"
+              } ${isGameDev ? "border-[var(--console-accent)]/70" : ""}`}
+            >
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-[var(--console-muted)] inline-flex items-center gap-1">
+                    <Calendar className="w-3 h-3" />
+                    {edu.startDate} – {edu.endDate}
+                  </span>
+                  {isGameDev && (
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[var(--console-surface)] text-[var(--console-accent)]">
+                      <Gamepad2 className="w-3 h-3" />
+                      ORIGINS
+                    </span>
+                  )}
                 </div>
-            </div>
-        </section>
-    );
+
+                <h3 className="font-display text-lg font-bold leading-snug">
+                  {edu.name}
+                </h3>
+
+                <ul className="space-y-1 text-sm text-[var(--console-ink)]/90">
+                  {edu.description.map((desc, i) => (
+                    <li key={i}>{desc}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="font-mono text-xs text-[var(--console-muted)] inline-flex items-center gap-1 pt-2 border-t">
+                <MapPin className="w-3.5 h-3.5" />
+                {edu.location}
+              </p>
+            </motion.article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }

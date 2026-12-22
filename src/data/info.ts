@@ -90,7 +90,7 @@ export const info = {
     certifications: [
         {
             name: "AWS Certified Cloud Practitioner",
-            startDate: "February 2015",
+            startDate: "February 2025",
             endDate: "February 2028",
             description: [
                 "AWS Certified Cloud Practitioner",
@@ -131,12 +131,16 @@ export const info = {
             "skills": ["MongoDB"]
         },
         {
+            "section": "Graph Database",
+            "skills": ["Neo4j"]
+        },
+        {
             "section": "IDEs",
             "skills": ["PyCharm", "VSCode", "Antigravity"]
         },
         {
             "section": "AI",
-            "skills": ["Ollama", "LangChain", "ChromaDB"]
+            "skills": ["Ollama", "LangChain", "LangGraph", "ChromaDB"]
         }
     ],
     languages: [
