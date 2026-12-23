@@ -112,4 +112,7 @@ All portfolio data (name, role, bio, experience, education, certifications, skil
 
 ## License
 
-This project is open source and available for personal inspiration and reference.
+This repository uses a split license to keep the code open source while protecting personal media:
+
+- **Source Code (`src/`, config, styles, build scripts):** Licensed under the [MIT License](./LICENSE). You are free to use, modify, and adapt the code as a template for your own portfolio.
+- **Personal Images & Media (`public/original/*`, `public/avatares/*`, including `profile.webp`):** **All Rights Reserved** — see [`public/LICENSE`](./public/LICENSE). These assets are **not** covered by the MIT License and may not be copied, redistributed, or reused without explicit written permission. If you fork this template, please replace all images and personal data in `src/data/info.ts` with your own.
