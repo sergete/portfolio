@@ -1,26 +1,19 @@
 import { motion } from "framer-motion";
 import { GraduationCap, MapPin, Calendar, Gamepad2 } from "lucide-react";
 import { info } from "@/data/info";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/hooks/useTheme";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function Education() {
   const { isRetro } = useTheme();
 
   return (
     <section id="education" className="space-y-4">
-      <div className="flex items-center gap-2.5 pb-2 border-b">
-        <div className="p-2 rounded-lg bg-[var(--console-card)] border text-[var(--console-accent)]">
-          <GraduationCap className="w-5 h-5" />
-        </div>
-        <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold leading-none">
-            Education
-          </h2>
-          <p className="font-mono text-[11px] text-[var(--console-muted)] mt-1">
-            ACADEMY · TRAINING HISTORY
-          </p>
-        </div>
-      </div>
+      <SectionHeader
+        icon={GraduationCap}
+        title="Education"
+        subtitle="ACADEMY · TRAINING HISTORY"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {info.education.map((edu, index) => {

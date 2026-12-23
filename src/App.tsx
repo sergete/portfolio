@@ -1,8 +1,6 @@
 import { useState } from "react";
-import {
-  ConsoleShell,
-  type SectionId,
-} from "@/components/console/ConsoleShell";
+import { ConsoleShell } from "@/components/console/ConsoleShell";
+import type { SectionId } from "@/components/console/cartridges";
 import { Hero } from "@/components/sections/Hero";
 import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 const KONAMI_SEQUENCE = [
   "arrowup",
@@ -16,9 +16,12 @@ const KONAMI_SEQUENCE = [
 export function useKonamiCode(onUnlock: () => void) {
   const indexRef = useRef(0);
   const callbackRef = useRef(onUnlock);
-  callbackRef.current = onUnlock;
 
-  const pushInput = (key: string) => {
+  useEffect(() => {
+    callbackRef.current = onUnlock;
+  }, [onUnlock]);
+
+  const pushInput = useCallback((key: string) => {
     const normalized = key.toLowerCase();
     if (normalized === KONAMI_SEQUENCE[indexRef.current]) {
       indexRef.current += 1;
@@ -29,7 +32,7 @@ export function useKonamiCode(onUnlock: () => void) {
     } else {
       indexRef.current = normalized === KONAMI_SEQUENCE[0] ? 1 : 0;
     }
-  };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -44,7 +47,7 @@ export function useKonamiCode(onUnlock: () => void) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [pushInput]);
 
   return { pushInput };
 }

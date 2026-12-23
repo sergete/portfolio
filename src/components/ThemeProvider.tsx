@@ -1,20 +1,9 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-export type ConsoleTheme =
-  | "switch-dark"
-  | "switch-light"
-  | "snes-retro";
-
-export const CONSOLE_THEMES: {
-  id: ConsoleTheme;
-  label: string;
-  shortLabel: string;
-  isRetro: boolean;
-}[] = [
-  { id: "switch-dark", label: "Switch Dark", shortLabel: "SW-D", isRetro: false },
-  { id: "switch-light", label: "Switch Light", shortLabel: "SW-L", isRetro: false },
-  { id: "snes-retro", label: "SNES Retro", shortLabel: "SNES", isRetro: true },
-];
+import { useEffect, useState } from "react";
+import {
+  CONSOLE_THEMES,
+  ThemeProviderContext,
+  type ConsoleTheme,
+} from "@/hooks/useTheme";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -22,37 +11,26 @@ type ThemeProviderProps = {
   storageKey?: string;
 };
 
-type ThemeProviderState = {
-  theme: ConsoleTheme;
-  setTheme: (theme: ConsoleTheme) => void;
-  cycleTheme: () => void;
-  isRetro: boolean;
-  soundEnabled: boolean;
-  toggleSound: () => void;
-};
-
-const ThemeProviderContext = createContext<ThemeProviderState>({
-  theme: "switch-dark",
-  setTheme: () => null,
-  cycleTheme: () => null,
-  isRetro: false,
-  soundEnabled: false,
-  toggleSound: () => null,
-});
+function readSavedTheme(storageKey: string, fallback: ConsoleTheme): ConsoleTheme {
+  try {
+    const saved = localStorage.getItem(storageKey) as ConsoleTheme | null;
+    if (saved && CONSOLE_THEMES.some((t) => t.id === saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted/private contexts
+  }
+  return fallback;
+}
 
 export function ThemeProvider({
   children,
   defaultTheme = "switch-dark",
   storageKey = "sergio-console-theme",
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<ConsoleTheme>(() => {
-    const saved = localStorage.getItem(storageKey) as ConsoleTheme | null;
-    if (saved && CONSOLE_THEMES.some((t) => t.id === saved)) {
-      return saved;
-    }
-    return defaultTheme;
-  });
-
+  const [theme, setThemeState] = useState<ConsoleTheme>(() =>
+    readSavedTheme(storageKey, defaultTheme)
+  );
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   useEffect(() => {
@@ -66,7 +44,11 @@ export function ThemeProvider({
   }, [theme]);
 
   const setTheme = (next: ConsoleTheme) => {
-    localStorage.setItem(storageKey, next);
+    try {
+      localStorage.setItem(storageKey, next);
+    } catch {
+      // Ignore storage write errors
+    }
     setThemeState(next);
   };
 
@@ -94,5 +76,3 @@ export function ThemeProvider({
     </ThemeProviderContext.Provider>
   );
 }
-
-export const useTheme = () => useContext(ThemeProviderContext);

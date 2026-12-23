@@ -1,26 +1,19 @@
 import { motion } from "framer-motion";
 import { Linkedin, Github, Send, ExternalLink } from "lucide-react";
 import { info } from "@/data/info";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/hooks/useTheme";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function Contact() {
   const { isRetro } = useTheme();
 
   return (
     <section id="contact" className="space-y-6">
-      <div className="flex items-center gap-2.5 pb-2 border-b">
-        <div className="p-2 rounded-lg bg-[var(--console-card)] border text-[var(--console-accent)]">
-          <Send className="w-5 h-5" />
-        </div>
-        <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold leading-none">
-            Get In Touch
-          </h2>
-          <p className="font-mono text-[11px] text-[var(--console-muted)] mt-1">
-            CO-OP LOBBY · OPEN FOR OPPORTUNITIES
-          </p>
-        </div>
-      </div>
+      <SectionHeader
+        icon={Send}
+        title="Get In Touch"
+        subtitle="CO-OP LOBBY · OPEN FOR OPPORTUNITIES"
+      />
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}

@@ -1,5 +1,5 @@
 export const info = {
-    baseUrl: "https://sergiosanchez.dev",
+    baseUrl: "https://sergiosanchez.cloud",
     name: "Sergio Sanchez",
     jobDescription: "Cloud & DevOps Engineer",
     about: `I am a Cloud and DevOps engineer with passion for Cloud technologies, programming, AI and everything that involves new challenges. I am always looking to expand my knowledge and skill set. I specialize in automation, cloud environments, and CI/CD pipelines.`,

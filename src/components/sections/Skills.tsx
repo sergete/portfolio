@@ -26,8 +26,9 @@ import {
   SiPycharm,
 } from "react-icons/si";
 import { info } from "@/data/info";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/hooks/useTheme";
 import { playConsoleSound } from "@/lib/consoleAudio";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const iconMap: Record<string, React.ReactNode> = {
   AWS: <FaAws className="text-[#FF9900]" />,
@@ -80,22 +81,11 @@ export function Skills() {
 
   return (
     <section id="skills" className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-[var(--console-card)] border text-[var(--console-accent)]">
-            <Terminal className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold leading-none">
-              Technical Skills
-            </h2>
-            <p className="font-mono text-[11px] text-[var(--console-muted)] mt-1">
-              INVENTORY · {info.skills.length} EQUIPPED CLASSES
-            </p>
-          </div>
-        </div>
-      </div>
+      <SectionHeader
+        icon={Terminal}
+        title="Technical Skills"
+        subtitle={`INVENTORY · ${info.skills.length} EQUIPPED CLASSES`}
+      />
 
       {/* Filter Pills */}
       <div className="flex flex-wrap gap-1.5">

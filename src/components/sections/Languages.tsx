@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Globe } from "lucide-react";
 import { info } from "@/data/info";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/hooks/useTheme";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const LEVEL_SEGMENTS: Record<string, number> = {
   Native: 5,
@@ -16,19 +17,11 @@ export function Languages() {
 
   return (
     <section id="languages" className="space-y-5">
-      <div className="flex items-center gap-2.5 pb-2 border-b">
-        <div className="p-2 rounded-lg bg-[var(--console-card)] border text-[var(--console-accent)]">
-          <Globe className="w-5 h-5" />
-        </div>
-        <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold leading-none">
-            Languages
-          </h2>
-          <p className="font-mono text-[11px] text-[var(--console-muted)] mt-1">
-            SYSTEM REGION & COMMS
-          </p>
-        </div>
-      </div>
+      <SectionHeader
+        icon={Globe}
+        title="Languages"
+        subtitle="SYSTEM REGION & COMMS"
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {info.languages.map((lang, index) => {

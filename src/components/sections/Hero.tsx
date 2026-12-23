@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Cloud, Gamepad2, RefreshCw, Terminal } from "lucide-react";
 import { info } from "@/data/info";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/hooks/useTheme";
 import { playConsoleSound } from "@/lib/consoleAudio";
 
 export function Hero() {
@@ -51,7 +51,7 @@ export function Hero() {
                   style={{ backfaceVisibility: "hidden" }}
                 >
                   <img
-                    src="/avatares/avatar_job2.png"
+                    src="/avatares/avatar_job2.webp"
                     alt={info.name}
                     className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
@@ -68,7 +68,7 @@ export function Hero() {
                   }}
                 >
                   <img
-                    src="/original/profile.png"
+                    src="/original/profile.webp"
                     alt={info.name}
                     className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
