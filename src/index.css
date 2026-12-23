@@ -1,64 +1,189 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(0 0% 3.9%);
-  --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(0 0% 3.9%);
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(0 0% 3.9%);
-  --color-primary: hsl(0 0% 9%);
-  --color-primary-foreground: hsl(0 0% 98%);
-  --color-secondary: hsl(0 0% 96.1%);
-  --color-secondary-foreground: hsl(0 0% 9%);
-  --color-muted: hsl(0 0% 96.1%);
-  --color-muted-foreground: hsl(0 0% 45.1%);
-  --color-accent: hsl(0 0% 96.1%);
-  --color-accent-foreground: hsl(0 0% 9%);
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(0 0% 98%);
-  --color-border: hsl(0 0% 89.8%);
-  --color-input: hsl(0 0% 89.8%);
-  --color-ring: hsl(0 0% 3.9%);
-  --radius-lg: 0.5rem;
-  --radius-md: calc(0.5rem - 2px);
-  --radius-sm: calc(0.5rem - 4px);
+  --color-background: var(--console-screen);
+  --color-foreground: var(--console-ink);
+  --color-card: var(--console-card);
+  --color-card-foreground: var(--console-ink);
+  --color-primary: var(--console-accent);
+  --color-primary-foreground: var(--console-accent-ink);
+  --color-secondary: var(--console-surface);
+  --color-secondary-foreground: var(--console-ink);
+  --color-muted: var(--console-surface);
+  --color-muted-foreground: var(--console-muted);
+  --color-border: var(--console-border);
+
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--console-font-display);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-.dark {
-  --color-background: hsl(0 0% 3.9%);
-  --color-foreground: hsl(0 0% 98%);
-  --color-card: hsl(0 0% 3.9%);
-  --color-card-foreground: hsl(0 0% 98%);
-  --color-popover: hsl(0 0% 3.9%);
-  --color-popover-foreground: hsl(0 0% 98%);
-  --color-primary: hsl(0 0% 98%);
-  --color-primary-foreground: hsl(0 0% 9%);
-  --color-secondary: hsl(0 0% 14.9%);
-  --color-secondary-foreground: hsl(0 0% 98%);
-  --color-muted: hsl(0 0% 14.9%);
-  --color-muted-foreground: hsl(0 0% 63.9%);
-  --color-accent: hsl(0 0% 14.9%);
-  --color-accent-foreground: hsl(0 0% 98%);
-  --color-destructive: hsl(0 62.8% 30.6%);
-  --color-destructive-foreground: hsl(0 0% 98%);
-  --color-border: hsl(0 0% 14.9%);
-  --color-input: hsl(0 0% 14.9%);
-  --color-ring: hsl(0 0% 83.1%);
+/* Default: Nintendo Switch Dark OS */
+:root,
+[data-console-theme="switch-dark"] {
+  --console-desk: #111116;
+  --console-shell: #18181f;
+  --console-bezel: #0b0b0f;
+  --console-screen: #1e1e24;
+  --console-card: #282832;
+  --console-surface: #32323e;
+  --console-ink: #f8fafc;
+  --console-muted: #9ca3af;
+  --console-border: #3c3c4b;
+  --console-accent: #00e5d4;
+  --console-accent-ink: #091314;
+  --console-red: #ff3c28;
+  --console-blue: #0ab9e6;
+  --console-snes-blue: #3b82f6;
+  --console-snes-green: #22c55e;
+  --console-snes-yellow: #eab308;
+  --console-snes-red: #ef4444;
+  --console-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --console-radius: 0.75rem;
 }
 
-@utility border-border {
-  border-color: var(--color-border);
+/* Nintendo Switch Light OS */
+[data-console-theme="switch-light"] {
+  --console-desk: #d6d9e0;
+  --console-shell: #222228;
+  --console-bezel: #121216;
+  --console-screen: #ebebeb;
+  --console-card: #ffffff;
+  --console-surface: #e0e2e7;
+  --console-ink: #18181b;
+  --console-muted: #52525b;
+  --console-border: #d4d4d8;
+  --console-accent: #0098a6;
+  --console-accent-ink: #ffffff;
+  --console-red: #ff3c28;
+  --console-blue: #0ab9e6;
+  --console-snes-blue: #1d4ed8;
+  --console-snes-green: #15803d;
+  --console-snes-yellow: #ca8a04;
+  --console-snes-red: #dc2626;
+  --console-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --console-radius: 0.75rem;
+}
+
+/* Retro Nintendo (SNES / NES Classic) */
+[data-console-theme="snes-retro"] {
+  --console-desk: #242329;
+  --console-shell: #e6e2d8;
+  --console-bezel: #2b2b30;
+  --console-screen: #f5f4ee;
+  --console-card: #ffffff;
+  --console-surface: #e8e5dc;
+  --console-ink: #18181b;
+  --console-muted: #57534e;
+  --console-border: #c8c3b6;
+  --console-accent: #e60012;
+  --console-accent-ink: #ffffff;
+  --console-red: #e60012;
+  --console-blue: #1d4ed8;
+  --console-snes-blue: #1d4ed8;
+  --console-snes-green: #15803d;
+  --console-snes-yellow: #eab308;
+  --console-snes-red: #dc2626;
+  --console-font-display: 'Pixelify Sans', 'Space Grotesk', sans-serif;
+  --console-radius: 0.25rem;
+}
+
+/* Hide scrollbar while keeping touch/programmatic scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility font-display {
+  font-family: var(--console-font-display);
+}
+
+@utility font-pixel {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--console-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    background-color: var(--console-desk);
+    color: var(--console-ink);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Subtle CRT / LCD overlay for retro themes */
+.retro-scanlines {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(15, 56, 15, 0.04) 50%,
+    transparent 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Pulsing Switch-style active focus border */
+@keyframes switchFocusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px var(--console-accent), 0 0 14px color-mix(in srgb, var(--console-accent) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px var(--console-accent), 0 0 22px color-mix(in srgb, var(--console-accent) 70%, transparent);
+  }
+}
+
+.switch-focus-ring {
+  animation: switchFocusPulse 2s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar inside console screen */
+.console-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.console-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.console-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--console-muted) 40%, transparent);
+  border-radius: 9999px;
+}
+
+.console-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--console-accent) 70%, transparent);
+}
+
+/* Clean CV print mode */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .console-screen-container {
+    box-shadow: none !important;
+    border: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 }
